@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AGENTS.md Linter — score your AI agent rules file in one paste (free)</title>
+<meta name="description" content="Paste your AGENTS.md or CLAUDE.md and get a 0–100 harness score across 12 checks: runnable verification commands, named prohibitions, secrets handling, single source of truth, testable invariants, and drift detection. Free, no sign-up, nothing uploaded — it runs in your browser." />
+<meta name="author" content="Jung" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://dgd03146.github.io/agents-md-checker/" />
+
+<meta property="og:site_name" content="AGENTS.md Linter" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Is your AGENTS.md still doing anything? Score it in one paste." />
+<meta property="og:description" content="12 checks, 0–100, all in your browser. Runnable commands, named prohibitions, secrets, invariants, drift detection — and the lines to change." />
+<meta property="og:url" content="https://dgd03146.github.io/agents-md-checker/" />
+<meta property="og:image" content="https://dgd03146.github.io/agents-md-checker/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AGENTS.md Linter — 0 to 100 score for an AI agent rules file" />
+<meta property="og:locale" content="en_US" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AGENTS.md Linter — score your agent rules in one paste" />
+<meta name="twitter:description" content="12 checks, 0–100, browser-only. Free, no sign-up." />
+<meta name="twitter:image" content="https://dgd03146.github.io/agents-md-checker/og.png" />
+
+<meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt — machine summary" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://dgd03146.github.io/agents-md-checker/#app",
+      "name": "AGENTS.md Linter",
+      "alternateName": "CLAUDE.md Harness Checker",
+      "url": "https://dgd03146.github.io/agents-md-checker/",
+      "description": "A free browser-only checker that scores an AGENTS.md or CLAUDE.md file from 0 to 100 across 12 criteria that decide whether a coding agent can actually follow it, and names the lines to change.",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Code quality and configuration",
+      "operatingSystem": "Any (web browser, no install)",
+      "browserRequirements": "Requires JavaScript. Runs entirely client-side.",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "softwareVersion": "1.0.0",
+      "datePublished": "2026-12-14",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@type": "Person",
+        "name": "Jung",
+        "url": "https://github.com/dgd03146"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "featureList": [
+        "Readable section structure",
+        "Context budget in lines and tokens",
+        "Runnable verification commands",
+        "Evidence and reporting format",
+        "Forbidden actions named explicitly",
+        "Secrets and environment handling",
+        "One source of truth across AGENTS.md and CLAUDE.md",
+        "Testable invariants with paths or thresholds",
+        "Hedging language detection",
+        "Procedures kept out of the rule file",
+        "Drift detection in CI",
+        "Commit and handoff conventions"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dgd03146.github.io/agents-md-checker/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the AGENTS.md Linter upload or store my file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The page makes no network requests with your text. Parsing, scoring, and rendering all happen in the browser tab with plain JavaScript, so the file never leaves the device. There is no account and no analytics on the input."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good score for an AGENTS.md?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "75 or above means the file is specific enough for an agent to follow: it has runnable verification commands, named prohibitions, and invariants that can be checked. 90 or above is only reachable when something outside the file fails the build on drift — a lint step in CI. Anything under 50 tends to read like a wish list."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work for CLAUDE.md, .cursor/rules, or Copilot instructions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The checks read plain text and are tool-agnostic, so any project-rules file can be pasted: CLAUDE.md, .cursor/rules, .windsurfrules, or copilot-instructions.md. The one tool-specific judgement is the single-source-of-truth check, which warns when rules live only in a vendor directory that gets renamed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this a security audit of my agent setup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It scores the text. It cannot see whether hook scripts are executable, whether paths still exist, whether CI passes, or whether the rules match the code. A high score means the rules are checkable, not that an agent obeys them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the tool free, and what is the paid kit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The linter is free and MIT-licensed. The paid product is The Production AI Agent Harness Kit, the setup these checks come from: an AGENTS.md single source of truth, four rules with reasons, three hooks, a rules-lint script that fails CI on drift, and (Pro) a Next.js 15 starter. Lite is 19 USD, Pro is 39 USD, with a 14-day refund through Gumroad."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark">AG</span>
+      <span class="brand__name">AGENTS.md Linter</span>
+    </a>
+    <div class="masthead__meta">
+      <span>free · no sign-in</span>
+      <span>runs in your browser</span>
+      <a href="https://ibory1220.gumroad.com/l/agent-harness-kit">Harness Kit $19</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <p class="kicker">
+      <span>Harness diagnostics</span>
+      <span aria-hidden="true">/</span>
+      <span>12 checks</span>
+      <span aria-hidden="true">/</span>
+      <span>nothing uploaded</span>
+    </p>
+    <h1>Is your AGENTS.md still <em>doing anything?</em></h1>
+    <p class="hero__lede">
+      Every rules file starts as three good lines and ends as 400 that nobody reads.
+      Paste yours and get a score out of 100 across the things that decide whether an
+      agent can follow it — <strong>and the exact lines to change</strong>.
+    </p>
+    <div class="hero__stats">
+      <div><b>12</b>checks, weighted</div>
+      <div><b>0</b>network requests</div>
+      <div><b>&lt;40ms</b>in this tab</div>
+    </div>
+  </section>
+
+  <section class="wrap bench" aria-labelledby="benchTitle">
+    <div class="bench__head">
+      <h2 class="bench__title" id="benchTitle">Input — AGENTS.md or CLAUDE.md</h2>
+      <div class="samples">
+        <span class="samples__label">load a sample:</span>
+        <button class="btn" type="button" data-sample="drifted">Drifted file</button>
+        <button class="btn" type="button" data-sample="production">Production harness</button>
+        <button class="btn" type="button" data-sample="three">Three lines</button>
+      </div>
+    </div>
+
+    <div class="input-frame">
+      <div class="input-frame__bar">
+        <span><b>local only</b> — the text never leaves this tab</span>
+        <span id="counter">0 lines · 0 chars</span>
+      </div>
+      <label class="visually-hidden" for="input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Paste your AGENTS.md or CLAUDE.md</label>
+      <textarea id="input" spellcheck="false" autocomplete="off" placeholder="# AGENTS.md&#10;&#10;Paste the whole file — headings, rules, commands. Scoring uses every line,&#10;including the ones you forgot were still there."></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn--primary" type="button" id="checkBtn">Score my harness</button>
+      <button class="btn" type="button" id="copyBtn">Copy report</button>
+      <button class="btn btn--ghost" type="button" id="clearBtn">Clear</button>
+      <p class="actions__note">⌘/Ctrl + Enter to score. Results stay on screen while you edit.</p>
+    </div>
+
+    <p id="emptyNote" class="actions__note" style="margin-top:14px;">
+      No file handy? Load <b>Drifted file</b> — it is the kind of AGENTS.md that scores 30 and still ships.
+    </p>
+
+    <div class="result" id="result" hidden aria-live="polite">
+      <div class="score">
+        <div>
+          <div class="score__num" id="scoreNum">0<sup>/100</sup></div>
+          <p class="score__band" id="scoreBand">—</p>
+          <p class="score__verdict" id="scoreVerdict"></p>
+          <div class="bar" role="img" aria-label="Score bar"><div class="bar__fill" id="barFill"></div></div>
+          <div class="tally" id="tally"></div>
+        </div>
+        <dl class="metrics" id="metrics"></dl>
+      </div>
+
+      <div class="fix-first" id="fixFirst" hidden></div>
+
+      <div class="checks-head">
+        <h2>All twelve checks</h2>
+        <p>ranked by weight · 100 points total</p>
+      </div>
+      <ol class="checks" id="checks"></ol>
+    </div>
+  </section>
+
+  <section class="wrap offer" aria-labelledby="offerTitle">
+    <div>
+      <h2 id="offerTitle">The checks a linter can’t run.</h2>
+      <p>
+        This page reads text. It cannot see whether the hook in <code>settings.json</code> points at a file
+        that still exists, whether a skill folder kept its frontmatter name, or whether anything fails
+        when the rules go stale.
+      </p>
+      <p>
+        <strong>The Production AI Agent Harness Kit</strong> is the setup these twelve checks come from:
+        one <code>AGENTS.md</code> as the source of truth, four rules that each fit on a screen, three hooks,
+        and <code>rules-lint</code> — 200 lines that fail the build when the harness drifts.
+      </p>
+      <ul>
+        <li><b>AGENTS.md + CLAUDE.md import</b> — one file owns the rules, the other points at it</li>
+        <li><b>4 rules</b> — verification, type escapes, doc freshness, commits, each with a <code>## Why</code></li>
+        <li><b>3 hooks</b> — blocks force-push, <code>rm -rf</code>, <code>DROP TABLE</code>, <code>npm publish</code></li>
+        <li><b>rules-lint in CI</b> — missing section, stale hook path, unroutable skill description</li>
+        <li><b>Next.js 15 starter (Pro)</b> — plus every 0.x update and a 5-seat team licence</li>
+      </ul>
+    </div>
+
+    <aside class="card">
+      <p class="card__label">From the author</p>
+      <p class="card__name">The Production AI Agent Harness Kit</p>
+      <p class="card__sub">39 files · ~1,160 lines · v0.1</p>
+      <div class="card__rows">
+        <div><span>Lite — harness only</span><b>$19</b></div>
+        <div><span>Pro — harness + Next.js 15 starter</span><b>$39</b></div>
+      </div>
+      <div class="card__cta">
+        <a href="https://ibory1220.gumroad.com/l/agent-harness-kit"><b>Get Lite — $19</b><span>↗</span></a>
+        <a href="https://ibory1220.gumroad.com/l/agent-harness-kit-pro"><b>Get Pro — $39</b><span>↗</span></a>
+      </div>
+      <p class="card__fine">Instant download · 14-day refund through Gumroad · 0.x updates free on Pro.</p>
+    </aside>
+  </section>
+
+  <section class="wrap method" aria-label="How the score works">
+    <div>
+      <h3>What the score measures</h3>
+      <p>
+        Twelve weighted checks: structure, context budget, runnable verification, evidence format,
+        named prohibitions, secrets handling, single source of truth, testable invariants, hedging,
+        routing metadata, drift detection, and handoffs. Weights total 100.
+      </p>
+    </div>
+    <div>
+      <h3>What it cannot see</h3>
+      <p>
+        Whether those paths exist, whether hooks are executable, whether CI is green, or whether
+        the rules match the code. 100 means the text is checkable — not that an agent obeys it.
+      </p>
+    </div>
+    <div>
+      <h3>How it runs</h3>
+      <p>
+        Plain JavaScript, no dependencies, no analytics, no upload. View source, or try
+        <code>?sample=production</code> to see a file that scores well.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <div class="footer__col">
+    AGENTS.md Linter — a free tool by the author of the Harness Kit.
+    Tool source is MIT-licensed; the kit is not.
+  </div>
+  <div class="footer__col">
+    <a href="llms.txt">llms.txt</a> ·
+    <a href="https://ibory1220.gumroad.com/l/agent-harness-kit">Kit (Lite $19)</a> ·
+    <a href="https://ibory1220.gumroad.com/l/agent-harness-kit-pro">Kit (Pro $39)</a> ·
+    <span>last updated 2026-12-14</span>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap" style="padding:24px 0;border-top:1px solid #232327;">
+    The linter needs JavaScript because the scoring runs entirely in your browser — that is also why
+    your file is never uploaded. The kit it is based on is at
+    <a href="https://ibory1220.gumroad.com/l/agent-harness-kit">ibory1220.gumroad.com</a>.
+  </div>
+</noscript>
+
+<script src="assets/checker.js" defer></script>
+</body>
+</html>
