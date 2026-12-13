@@ -584,6 +584,18 @@
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
       .join('');
 
+    const hint = $('#importHint');
+    const isPointerFile =
+      ctx.nonEmpty.length < 25 && /@AGENTS\.md|AGENTS\.md/i.test(ctx.text) && /(import|reads?|points?)/i.test(ctx.text);
+    if (hint) {
+      hint.hidden = !isPointerFile;
+      if (isPointerFile) {
+        hint.innerHTML =
+          'This looks like a <b>pointer file</b> — it imports <code>AGENTS.md</code> instead of holding the rules. ' +
+          'Score the file that owns them; a pointer file is supposed to be short. (Check 07 credited the import.)';
+      }
+    }
+
     const bar = $('#barFill');
     bar.style.width = '0%';
     requestAnimationFrame(() => {
