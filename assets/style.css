@@ -15,7 +15,7 @@
 
   --ink: #eeebe4;
   --ink-dim: #a9a59c;
-  --ink-faint: #6f6b64;
+  --ink-faint: #847f75;
 
   --pass: #7ed3a4;
   --warn: #ddb166;
@@ -41,7 +41,7 @@
     --rule-strong: #cec9bc;
     --ink: #16150f;
     --ink-dim: #55524a;
-    --ink-faint: #85806f;
+    --ink-faint: #6f6a5c;
     --pass: #1f7a4d;
     --warn: #8a5c10;
     --fail: #a53a30;
@@ -325,7 +325,7 @@ textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; 
 
 /* --- results ----------------------------------------------------------- */
 
-.result { padding: 8px 0 0; }
+.result { padding: 8px 0 0; scroll-margin-top: 24px; }
 .result[hidden] { display: none; }
 
 .score {
@@ -547,7 +547,7 @@ textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; 
   line-height: 1.5;
 }
 
-.check__weight b { display: block; color: var(--ink-dim); font-weight: 500; font-variant-numeric: tabular-nums; }
+.check__weight b { display: inline; color: var(--ink-dim); font-weight: 500; font-variant-numeric: tabular-nums; }
 
 .fix-first {
   margin: 40px 0 0;

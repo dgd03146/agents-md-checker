@@ -596,11 +596,11 @@
       <li class="check check--${r.status}">
         <div class="check__mark">${MARK[r.status]}</div>
         <div class="check__body">
-          <h3 class="check__title"><span>${r.no}</span>${r.title}</h3>
+          <h3 class="check__title"><span>${r.no}</span> ${r.title}</h3>
           <p class="check__evidence">${escapeHtml(r.evidence)}</p>
           ${r.fix && r.status !== 'pass' ? `<p class="check__fix">${r.fix}</p>` : ''}
         </div>
-        <div class="check__weight"><b>${r.weight}</b>pt</div>
+        <div class="check__weight"><b>${r.weight}</b> pt</div>
       </li>`
       )
       .join('');
