@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AGENTS.md Linter — score your AI agent rules file in one paste (free)</title>
-<meta name="description" content="Paste your AGENTS.md or CLAUDE.md and get a 0–100 harness score across 12 checks: runnable verification commands, named prohibitions, secrets handling, single source of truth, testable invariants, and drift detection. Free, no sign-up, nothing uploaded — it runs in your browser." />
+<title>AGENTS.md &amp; DESIGN.md Linter — score your AI rules files in one paste (free)</title>
+<meta name="description" content="Paste your AGENTS.md, CLAUDE.md or DESIGN.md and get a 0–100 score: 12 checks for agent rules, 10 for design tokens, contrast, references, section order and drift. Free, no sign-up, nothing uploaded. It runs in your browser." />
 <meta name="author" content="Jung" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://dgd03146.github.io/agents-md-checker/" />
 
-<meta property="og:site_name" content="AGENTS.md Linter" />
+<meta property="og:site_name" content="AGENTS.md &amp; DESIGN.md Linter" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Is your AGENTS.md still doing anything? Score it in one paste." />
-<meta property="og:description" content="12 checks, 0–100, all in your browser. Runnable commands, named prohibitions, secrets, invariants, drift detection — and the lines to change." />
+<meta property="og:title" content="Is your rules file still doing anything? Score it in one paste." />
+<meta property="og:description" content="AGENTS.md: 12 checks. DESIGN.md: 10. Tokens, contrast, broken references, section order, drift. All in your browser, plus the lines to change." />
 <meta property="og:url" content="https://dgd03146.github.io/agents-md-checker/" />
 <meta property="og:image" content="https://dgd03146.github.io/agents-md-checker/og.png" />
 <meta property="og:image:width" content="1200" />
@@ -21,8 +21,8 @@
 <meta property="og:locale" content="en_US" />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="AGENTS.md Linter — score your agent rules in one paste" />
-<meta name="twitter:description" content="12 checks, 0–100, browser-only. Free, no sign-up." />
+<meta name="twitter:title" content="AGENTS.md &amp; DESIGN.md Linter — score your rules in one paste" />
+<meta name="twitter:description" content="22 checks across two tabs, 0–100, browser-only. Free, no sign-in." />
 <meta name="twitter:image" content="https://dgd03146.github.io/agents-md-checker/og.png" />
 
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
@@ -37,8 +37,8 @@
     {
       "@type": "SoftwareApplication",
       "@id": "https://dgd03146.github.io/agents-md-checker/#app",
-      "name": "AGENTS.md Linter",
-      "alternateName": "CLAUDE.md Harness Checker",
+      "name": "AGENTS.md & DESIGN.md Linter",
+      "alternateName": "CLAUDE.md Harness Checker / DESIGN.md Token Checker",
       "url": "https://dgd03146.github.io/agents-md-checker/",
       "description": "A free browser-only checker that scores an AGENTS.md or CLAUDE.md file from 0 to 100 across 12 criteria that decide whether a coding agent can actually follow it, and names the lines to change.",
       "applicationCategory": "DeveloperApplication",
@@ -47,7 +47,7 @@
       "browserRequirements": "Requires JavaScript. Runs entirely client-side.",
       "isAccessibleForFree": true,
       "inLanguage": "en",
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.1.0",
       "datePublished": "2026-12-14",
       "license": "https://opensource.org/licenses/MIT",
       "author": {
@@ -73,7 +73,14 @@
         "Hedging language detection",
         "Procedures kept out of the rule file",
         "Drift detection in CI",
-        "Commit and handoff conventions"
+        "Commit and handoff conventions",
+        "DESIGN.md token values and front matter",
+        "Broken token references",
+        "WCAG AA contrast on component color pairs",
+        "Component definitions and valid properties",
+        "Spec section order",
+        "Adjective-only design rules",
+        "Whether AGENTS.md points at DESIGN.md"
       ]
     },
     {
@@ -102,6 +109,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. The checks read plain text and are tool-agnostic, so any project-rules file can be pasted: CLAUDE.md, .cursor/rules, .windsurfrules, or copilot-instructions.md. The one tool-specific judgement is the single-source-of-truth check, which warns when rules live only in a vendor directory that gets renamed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the DESIGN.md tab run Google's official design.md lint?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It re-implements in the browser the parts that need no dependencies: token parsing, reference resolution, WCAG contrast on component pairs, section order, and the schema keys agents rely on. The official CLI covers more and should still run in CI with npx @google/design.md lint DESIGN.md. The tab also checks whether your file tells an agent to run that command at all."
           }
         },
         {
@@ -147,28 +162,43 @@
 <main>
   <section class="wrap hero">
     <p class="kicker">
-      <span>Harness diagnostics</span>
+      <span>Rules-file diagnostics</span>
       <span aria-hidden="true">/</span>
-      <span>12 checks</span>
+      <span>22 checks</span>
       <span aria-hidden="true">/</span>
       <span>nothing uploaded</span>
     </p>
-    <h1>Is your AGENTS.md still <em>doing anything?</em></h1>
+    <h1>Is your rules file still <em>doing anything?</em></h1>
     <p class="hero__lede">
-      Every rules file starts as three good lines and ends as 400 that nobody reads.
-      Paste yours and get a score out of 100 across the things that decide whether an
-      agent can follow it — <strong>and the exact lines to change</strong>.
+      <code>AGENTS.md</code> says how the agent works. <code>DESIGN.md</code> says what the screen
+      looks like. Paste either and get a score out of 100 for the parts an agent can actually
+      follow, <strong>and the lines to change</strong>.
     </p>
     <div class="hero__stats">
-      <div><b>12</b>checks, weighted</div>
+      <div><b>22</b>checks across two files</div>
       <div><b>0</b>bytes uploaded</div>
       <div><b>&lt;40ms</b>in this tab</div>
     </div>
   </section>
 
   <section class="wrap bench" aria-labelledby="benchTitle">
-    <div class="bench__head">
-      <h2 class="bench__title" id="benchTitle">Input — AGENTS.md or CLAUDE.md</h2>
+    <div class="bench__head bench__head--tabs">
+      <h2 class="bench__title" id="benchTitle">Input</h2>
+      <p class="bench__hint">One file per tab. Nothing is uploaded; both run in this page.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Which rules file to score">
+      <button class="tab" type="button" role="tab" id="tab-agents" aria-selected="true" aria-controls="panel-agents" data-tab="agents">
+        <b>AGENTS.md</b><span>agent rules · 12 checks</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-design" aria-selected="false" aria-controls="panel-design" data-tab="design" tabindex="-1">
+        <b>DESIGN.md</b><span>tokens &amp; screens · 10 checks</span>
+      </button>
+    </div>
+
+    <div id="panel-agents" role="tabpanel" aria-labelledby="tab-agents">
+    <div class="bench__head bench__head--inner">
+      <h3 class="bench__title">Paste AGENTS.md or CLAUDE.md</h3>
       <div class="samples">
         <span class="samples__label">load a sample:</span>
         <button class="btn" type="button" data-sample="drifted">Drifted file</button>
@@ -218,6 +248,74 @@
       </div>
       <ol class="checks" id="checks"></ol>
     </div>
+    </div>
+
+    <div id="panel-design" role="tabpanel" aria-labelledby="tab-design" hidden>
+      <div class="bench__head bench__head--inner">
+        <h3 class="bench__title">Paste DESIGN.md</h3>
+        <div class="samples">
+          <span class="samples__label">load a sample:</span>
+          <button class="btn" type="button" data-design-sample="prose">Painted prose</button>
+          <button class="btn" type="button" data-design-sample="broken">Broken tokens</button>
+          <button class="btn" type="button" data-design-sample="spec">Spec-grade</button>
+        </div>
+      </div>
+
+      <div class="input-frame">
+        <div class="input-frame__bar">
+          <span><b>local only</b> — the text never leaves this tab</span>
+          <span id="designCounter">0 lines · 0 chars</span>
+        </div>
+        <label class="visually-hidden" for="designInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Paste your DESIGN.md</label>
+        <textarea id="designInput" spellcheck="false" autocomplete="off" placeholder="---&#10;name: Your system&#10;colors:&#10;  primary: &quot;#1A1C1E&quot;&#10;---&#10;&#10;## Overview&#10;What the product should feel like, and what it should not.&#10;&#10;Paste the whole file — front matter, token blocks, section prose."></textarea>
+      </div>
+
+      <details class="optional">
+        <summary><span>Optional</span> paste AGENTS.md to check it points at this file</summary>
+        <div class="input-frame">
+          <div class="input-frame__bar">
+            <span>without it, check 09 is marked N/A and left out of the score</span>
+            <span>local only</span>
+          </div>
+          <label class="visually-hidden" for="agentsForDesign" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">Paste the AGENTS.md that governs UI work</label>
+          <textarea id="agentsForDesign" class="textarea--short" spellcheck="false" autocomplete="off" placeholder="# AGENTS.md&#10;&#10;Read DESIGN.md before touching any UI. Do not invent colors, spacing, or type sizes."></textarea>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button class="btn btn--primary" type="button" id="designCheckBtn">Score DESIGN.md</button>
+        <button class="btn" type="button" id="designCopyBtn">Copy report</button>
+        <button class="btn btn--ghost" type="button" id="designClearBtn">Clear</button>
+        <p class="actions__note">⌘/Ctrl + Enter to score. Values are read from front matter and from <code>yaml</code> blocks.</p>
+      </div>
+
+      <div class="result" id="designResult" hidden aria-live="polite">
+        <div class="score">
+          <div>
+            <div class="score__num" id="designScoreNum">0<sup>/100</sup></div>
+            <p class="score__band" id="designScoreBand">—</p>
+            <p class="score__verdict" id="designScoreVerdict"></p>
+            <div class="bar" role="img" aria-label="Score bar"><div class="bar__fill" id="designBarFill"></div></div>
+            <div class="tally" id="designTally"></div>
+          </div>
+          <dl class="metrics" id="designMetrics"></dl>
+        </div>
+
+        <div class="fix-first" id="designFixFirst" hidden></div>
+
+        <div class="checks-head">
+          <h2>All ten checks</h2>
+          <p>ranked by weight · 100 points total</p>
+        </div>
+        <ol class="checks" id="designChecks"></ol>
+
+        <p class="hint" style="margin-top:28px;">
+          The official check is still the CLI: <code>npx @google/design.md lint DESIGN.md</code>.
+          This tab covers what runs without a dependency, so treat it as a pre-check rather than
+          a replacement for the spec tooling.
+        </p>
+      </div>
+    </div>
   </section>
 
   <section class="wrap offer" aria-labelledby="offerTitle">
@@ -260,25 +358,27 @@
 
   <section class="wrap method" aria-label="How the score works">
     <div>
-      <h3>What the score measures</h3>
+      <h3>What the scores measure</h3>
       <p>
-        Twelve weighted checks: structure, context budget, runnable verification, evidence format,
-        named prohibitions, secrets handling, single source of truth, testable invariants, hedging,
-        routing metadata, drift detection, and handoffs. Weights total 100.
+        AGENTS.md: twelve weighted checks, from runnable verification to drift detection.
+        DESIGN.md: ten, from token values and broken references to WCAG contrast on component
+        pairs, section order, and whether AGENTS.md points at the file. Each tab totals 100.
       </p>
     </div>
     <div>
       <h3>What it cannot see</h3>
       <p>
         Whether those paths exist, whether hooks are executable, whether CI is green, or whether
-        the rules match the code. 100 means the text is checkable — not that an agent obeys it.
+        the rules match the code. 100 means the text is checkable, not that an agent obeys it.
+        The DESIGN.md tab covers the browser-checkable part of the spec; the official CLI covers more.
       </p>
     </div>
     <div>
       <h3>How it runs</h3>
       <p>
-        Plain JavaScript, no dependencies, no analytics, no upload. View source, or try
-        <code>?sample=production</code> to see a file that scores well.
+        Plain JavaScript, no dependencies, no analytics, no upload. View source, or open
+        <code>?sample=production</code> and <code>?tab=design&amp;design=spec</code> to see files
+        that score well.
       </p>
     </div>
   </section>

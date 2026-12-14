@@ -136,7 +136,8 @@ a:hover { text-decoration-color: var(--ink-faint); }
 /* --- hero -------------------------------------------------------------- */
 
 .hero {
-  padding: 64px 0 40px;
+  padding-top: 64px;
+  padding-bottom: 40px;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -178,6 +179,15 @@ h1 em {
 }
 
 .hero__lede strong { color: var(--ink); font-weight: 600; }
+.hero__lede code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 1px solid var(--rule);
+  padding: 0 4px;
+  border-radius: 2px;
+}
 
 .hero__stats {
   display: flex;
@@ -201,7 +211,7 @@ h1 em {
 /* --- workbench --------------------------------------------------------- */
 
 .bench {
-  padding: 40px 0 0;
+  padding-top: 40px;
 }
 
 .bench__head {
@@ -212,6 +222,76 @@ h1 em {
   margin-bottom: 14px;
   flex-wrap: wrap;
 }
+
+.bench__head--tabs { align-items: baseline; margin-bottom: 10px; }
+
+.bench__hint {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  margin: 0;
+}
+
+.bench__head--inner { margin-top: 28px; margin-bottom: 12px; }
+
+/* --- tabs -------------------------------------------------------------- */
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--rule-strong);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 0 0 4px;
+  background: var(--bg-sunken);
+}
+
+.tab {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid var(--rule);
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-dim);
+  font-family: var(--sans);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 12px;
+  cursor: pointer;
+  transition: background 120ms, color 120ms;
+}
+
+.tab:last-child { border-right: 0; }
+
+.tab b {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.tab span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.tab:hover { background: var(--bg-raised); }
+
+.tab[aria-selected="true"] {
+  background: var(--bg-raised);
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+}
+
+.tab[aria-selected="true"] span { color: var(--ink-dim); }
+
+.tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 
 .bench__title {
   font-family: var(--mono);
@@ -314,6 +394,36 @@ textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; 
   flex-wrap: wrap;
   margin-top: 14px;
 }
+
+.optional {
+  margin-top: 16px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: 3px;
+  background: var(--bg-raised);
+}
+
+.optional summary {
+  cursor: pointer;
+  padding: 11px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-dim);
+  line-height: 1.5;
+}
+
+.optional summary span {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-right: 8px;
+}
+
+.optional[open] summary { border-bottom: 1px solid var(--rule); }
+
+.optional .input-frame { border: 0; border-radius: 0; }
+
+textarea.textarea--short { min-height: 110px; max-height: 220px; }
 
 .actions__note {
   font-family: var(--mono);
@@ -595,9 +705,9 @@ textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; 
 /* --- offer ------------------------------------------------------------- */
 
 .offer {
-  margin: 76px 0 0;
+  margin-top: 76px;
   border-top: 1px solid var(--rule-strong);
-  padding: 40px 0 0;
+  padding-top: 40px;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(268px, 0.9fr);
   gap: 48px;
@@ -726,7 +836,7 @@ textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; 
 /* --- method ------------------------------------------------------------ */
 
 .method {
-  margin: 84px 0 0;
+  margin-top: 84px;
   border-top: 1px solid var(--rule-strong);
   padding-top: 40px;
   display: grid;
@@ -765,7 +875,8 @@ textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; 
 .footer {
   margin-top: 90px;
   border-top: 1px solid var(--rule);
-  padding: 26px 0 60px;
+  padding-top: 26px;
+  padding-bottom: 60px;
   font-family: var(--mono);
   font-size: 11.5px;
   color: var(--ink-faint);
@@ -796,7 +907,9 @@ textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; 
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .wrap { padding: 0 18px; }
-  .hero { padding: 40px 0 30px; }
+  .tab { padding: 12px 12px 10px; }
+  .tab span { letter-spacing: 0.04em; }
+  .hero { padding-top: 40px; padding-bottom: 30px; }
   .masthead__meta { display: none; }
   .hero__stats div { padding-right: 16px; margin-right: 16px; }
   .hero__stats div + div { padding-left: 16px; }
